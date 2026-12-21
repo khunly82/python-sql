@@ -1,149 +1,146 @@
-# SQLAlchemy : ce que nous avons mis en place
+# Installation
 
-Résumé du cours. Le projet `python-sql` relie un programme Python à une base PostgreSQL, sans écrire de SQL à la main : c'est SQLAlchemy qui s'en charge.
-
-## 1. Vue d'ensemble
-
-| Brique | Rôle | Où ça se trouve |
-|---|---|---|
-| PostgreSQL (dans Docker) | La base de données qui stocke les données. | `compose.yml` |
-| SQLAlchemy | La bibliothèque Python qui traduit nos objets en requêtes SQL, et les résultats en objets. | `src/python_sql/main.py` |
-| Le driver `psycopg2` | Le « pont » technique entre Python et PostgreSQL. SQLAlchemy l'utilise en coulisse. | `pyproject.toml` |
-
-## 2. La base de données avec Docker
-
-Le fichier `compose.yml` démarre un serveur PostgreSQL :
-
-- le port `5432` du conteneur est exposé sur le port `5434` de notre machine ;
-- l'utilisateur, le mot de passe et le nom de la base sont définis dans le fichier ;
-- les données sont stockées dans le dossier `db_data/`, ce qui fait qu'elles survivent à l'arrêt du conteneur.
-
-## 3. Les dépendances
-
-Dans `pyproject.toml`, nous avons ajouté :
-
-- **sqlalchemy** : l'ORM et le moteur de requêtes ;
-- **psycopg2-binary** : le driver PostgreSQL ;
-- **dotenv** : lit les variables du fichier `.env` ;
-- **alembic** : gère les migrations de schéma (installé, mais pas encore utilisé dans le code).
-
-## 4. La connexion : engine et session
-
-Le fichier `.env` contient l'adresse de la base, dans la variable `DB_URL`. Elle suit ce modèle :
-
-```text
-DB_URL=postgresql+psycopg2://<utilisateur>:<mot_de_passe>@localhost:5434/<base>
+```
+uv add sqlalchemy psycopg2-binary alembic dotenv
 ```
 
-Le code la lit et crée un **engine** :
+1. `sqlalchemy`: orm (lien entre la db et les classes python)
+2. `psycopg2-binary`: driver qui transforme le code python en sql
+3. `alembic`: gérer les migrations
+4. `dotenv`: gérer les variables d'environnement
 
-```python
-load_dotenv()
-engine = sqlalchemy.create_engine(url=os.getenv('DB_URL'), echo=True)
+# Mise en place
+
+1. Créer un fichier d'environnement
+
+```
+echo DB_URL=postgresql+psycopg2://user:password@host:post/dbname > .env
 ```
 
-- `load_dotenv()` charge le `.env` dans les variables d'environnement ;
-- l'**engine** gère la connexion vers la base (il sait ouvrir et réutiliser les connexions) ;
-- `echo=True` affiche dans le terminal chaque requête SQL envoyée. Très pratique pour comprendre ce que SQLAlchemy fait.
-
-Ensuite, une **session** sert à parler à la base :
-
+2. Créer une classe de Base pour sqlalchemy
 ```python
-session = orm.sessionmaker(bind=engine)()
+class Base(DeclarativeBase): pass
 ```
 
-> **À retenir :** ici la session est créée une seule fois, au niveau du module. C'est simple pour un exercice. Dans un vrai projet, on ouvre une session par tâche (par exemple avec `with orm.Session(engine) as session:`) pour ne pas partager un état entre plusieurs traitements.
-
-## 5. Les modèles : des classes Python qui décrivent les tables
-
-Au lieu d'écrire `CREATE TABLE`, on décrit chaque table par une classe. Toutes héritent de la même classe de base :
-
-```python
-class Base(orm.DeclarativeBase): pass
+2. Intialiser alembic
+```sh
+alembic init alembic
 ```
 
-### La table `type`
-
+3. Mofifier le fichier env.py
 ```python
-class PokemonType(Base):
-    __tablename__ = 'type'
-    id: orm.Mapped[int] = orm.mapped_column(primary_key=True)
-    nom: orm.Mapped[str] = orm.mapped_column()
+if config.config_file_name is not None:
+    # modifier la section sqlalchemy.url du fichier alembic.ini
+    config.set_main_option('sqlalchemy.url', os.getenv('DB_URL'))
+    fileConfig(config.config_file_name)
 
-    def __str__(self):
-        return self.nom
+# lier le fichier env.py au fichier de la classe de Base
+target_metadata = Base.metadata
 ```
 
-- `__tablename__` donne le nom de la table dans la base ;
-- `orm.Mapped[int]` indique le type Python de la colonne ;
-- `mapped_column(primary_key=True)` marque la clé primaire ;
-- `__str__` dit comment afficher un objet avec `print()` : ici, son nom.
+# Création des modèles.
 
-### La table `pokemon`
 
 ```python
-class Pokemon(Base):
-    __tablename__ = 'pokemon'
-    numero: orm.Mapped[int] = orm.mapped_column(primary_key=True)
-    nom: orm.Mapped[str] = orm.mapped_column()
-    type1: orm.Mapped[int] = orm.mapped_column(sqlalchemy.ForeignKey('type.id'))
-    type2: orm.Mapped[int|None] = orm.mapped_column(sqlalchemy.ForeignKey('type.id'))
-    type1_entity: orm.Mapped[PokemonType] = orm.relationship(foreign_keys=[type1])
-    type2_entity: orm.Mapped[PokemonType|None] = orm.relationship(foreign_keys=[type2])
+class Student(Base):
+    __tablename__ = 'student'
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column()
+    # ...
 ```
 
-- `ForeignKey('type.id')` crée la **clé étrangère** : `type1` et `type2` pointent vers la table `type` ;
-- `int|None` rend la colonne facultative : un Pokémon peut n'avoir qu'un seul type ;
-- `type1_entity` et `type2_entity` ne sont **pas des colonnes** : ce sont des **relations**. Elles donnent directement l'objet `PokemonType` associé.
-
-> **Pourquoi `foreign_keys=[...]` ?** Un Pokémon a deux clés étrangères vers la même table `type`. SQLAlchemy ne peut pas deviner laquelle utiliser pour chaque relation : on la lui indique explicitement.
-
-## 6. Lire les données : `select` et `joinedload`
+- Relation ManyToOne
 
 ```python
-stmt = (
-    sqlalchemy.select(Pokemon)
-        .options(
-            orm.joinedload(Pokemon.type1_entity),
-            orm.joinedload(Pokemon.type2_entity)
-        )
+class Student(Base)
+    # ...
+    section_id: Mapped[int] = mapped_column(ForeignKey('section.id'))
+    section: Mapped[Section] = relationship(back_populate='students')
+
+class Section(Base))
+    # ...
+    students: Mapped[list[Student]] = relationship(back_populate='section')
+```
+
+- Relation ManyToMany
+
+```python
+class Student(Base)
+    # ...
+    courses: Mapped[list[Course]] = relationship(secondary='student_course')
+   
+
+class Course(Base)
+    # ...
+    students: Mapped[list[Student]] = relationship(secondary='student_course')
+    
+student_course = Table(
+    'student_course',
+    Base.metadata,
+    Column('student_id', ForeignKey('student.id')),
+    Column('course_id', ForeignKey('course.id')),
 )
-pokemons = session.scalars(stmt).all()
 ```
 
-- `select(Pokemon)` construit la requête « sélectionne les Pokémon » ;
-- `session.scalars(...)` l'exécute et renvoie directement des objets `Pokemon` ;
-- `.all()` récupère la liste complète.
+# Migrations
 
-### Pourquoi `joinedload` ?
+- Créer une migration
 
-Sans lui, SQLAlchemy chargerait les types **un par un** : une requête pour la liste des Pokémon, puis une requête par Pokémon pour son type. C'est le fameux problème du **N+1 requêtes**. `joinedload` demande à la base de tout récupérer en une seule requête avec un `JOIN`. Avec `echo=True`, on peut le vérifier dans le terminal.
+```sh
+alembic revision --autogenerate -m <message>
+```
 
-## 7. Afficher le résultat
+- Mettre à jour la db
+
+```sh
+alembic upgrade head
+```
+
+
+# Queries
+
+- SELECT * FROM student
 
 ```python
-for p in pokemons:
-    print(p.nom)
-    print(p.type1_entity)   # appelle __str__ de PokemonType
-    print(p.type2_entity)
+stmt = select(Student)
+students = session.scalars(stmt).all()
 ```
 
-Le code ne manipule plus de lignes SQL, mais des objets Python : `p.nom` est une chaîne, `p.type1_entity` est un objet `PokemonType`.
+- SELECT * FROM student WHERE id = 42
 
-## 8. Le fil complet
+```python
+stmt = select(Student).where(Student.id == 42)
+student = session.scalars(stmt).one_or_none()
+```
 
-1. Le `.env` fournit `DB_URL`.
-2. L'**engine** se connecte à PostgreSQL (dans Docker, port 5434).
-3. La **session** est prête à exécuter des requêtes.
-4. Les classes **Pokemon** et **PokemonType** décrivent les tables et leurs liens.
-5. `select(...)` + `joinedload` demandent les Pokémon et leurs types en une requête.
-6. Les objets obtenus sont affichés avec `print`.
+- Insert
 
-> **Limite actuelle :** le code ne crée pas les tables. Elles doivent déjà exister dans la base (pour créer le schéma à partir des classes, on utiliserait `Base.metadata.create_all(engine)` ou, mieux, Alembic).
+```python
+student = Student(name='Khun', age=44)
+session.add(student)
+session.commit()
+```
 
-## 9. Pour aller plus loin
+- Delete
 
-- Ouvrir une session par tâche avec `with` au lieu d'une session globale ;
-- Ajouter, modifier et supprimer des objets (`session.add`, `session.commit`) ;
-- Gérer les migrations de schéma avec Alembic ;
-- Ajouter des filtres avec `.where(Pokemon.nom == "Pikachu")`.
+```python
+stmt = select(Student).where(Student.id == 42)
+student = session.scalars(stmt).one_or_none()
+
+if student:
+    session.remove(student)
+    session.commit()
+```
+
+- Update
+
+```python
+stmt = select(Student).where(Student.id == 42)
+student = session.scalars(stmt).one_or_none()
+
+if student:
+    student.nom = 'Mike'
+    # mise à jour des 2 tables
+    student.courses.append(Course(name='Nouveau Cours'))
+    session.commit()
+```

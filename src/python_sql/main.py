@@ -1,47 +1,41 @@
+from enum import IntFlag, auto
 import os
 
 import sqlalchemy
 from dotenv import load_dotenv
-from sqlalchemy import orm
+from sqlalchemy import orm, select
+
+from python_sql.models.base import Base
+from python_sql.models.dresseur import Dresseur
+from python_sql.models.pokemon import Pokemon
+from python_sql.models.pokemon_type import PokemonType
 
 load_dotenv()
 
 engine = sqlalchemy.create_engine(url=os.getenv('DB_URL'), echo=True)
 session = orm.sessionmaker(bind=engine)()
 
+# Modifier directement la db en fonction des models (déconseillé)
+# Base.metadata.create_all(engine)
+
 
 def main():
-    # stmt = sqlalchemy.text('SELECT * FROM pokemon')
-    stmt = (
-        sqlalchemy.select(Pokemon)
-            .options(
-                # ajouter de manière explicite la jointure dans la requète
-                orm.joinedload(Pokemon.type1_entity), 
-                orm.joinedload(Pokemon.type2_entity)
-        )
+    # # chercher le premier dresseur de la db 
+    # d = session.scalars(select(Dresseur)).first()
+    # # chercher un pokemon ici le premier de la liste
+    # p = session.scalars(select(Pokemon)).all()[0]
+    # # ajouter ce pokemon au dresseur
+    # d.pokemons.append(p)
+    # session.commit()
+    d = session.scalars(select(Dresseur)).first()
+    d.nom = 'Mike'
+    print(d.pokemons[0].nom)
+    session.commit()
 
-    )
-    pokemons = session.scalars(stmt).all()
-    for p in pokemons:
-        print(p.nom)
-        print(p.type1_entity)
-        print(p.type2_entity)
 
-class Base(orm.DeclarativeBase): pass
 
-class Pokemon(Base):
-    __tablename__ = 'pokemon'
-    numero: orm.Mapped[int] = orm.mapped_column(primary_key=True)
-    nom: orm.Mapped[str] = orm.mapped_column()
-    type1: orm.Mapped[int] = orm.mapped_column(sqlalchemy.ForeignKey('type.id'))
-    type2: orm.Mapped[int|None] = orm.mapped_column(sqlalchemy.ForeignKey('type.id'))
-    type1_entity: orm.Mapped[PokemonType] = orm.relationship(foreign_keys=[type1])
-    type2_entity: orm.Mapped[PokemonType|None] = orm.relationship(foreign_keys=[type2])
+class Right(IntFlag):
+    Execute = auto()
+    Write = auto()
+    Read = auto()
 
-class PokemonType(Base):
-    __tablename__ = 'type'
-    id: orm.Mapped[int] = orm.mapped_column(primary_key=True)
-    nom: orm.Mapped[str] = orm.mapped_column()
-
-    def __str__(self):
-        return self.nom
