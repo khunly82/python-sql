@@ -1,0 +1,11 @@
+services:
+  db:
+    image: postgres:19
+    ports:
+      - 5434:5432
+    environment:
+      POSTGRES_PASSWORD: password
+      POSTGRES_USER: user
+      POSTGRES_DB: db
+    volumes:
+      - ./db_data:/var/lib/postgresql
