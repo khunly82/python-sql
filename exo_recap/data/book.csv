@@ -1,0 +1,21 @@
+id,title,isbn,genre,published_on,is_available,author_id,publisher_id
+1,Les Misérables,978-2-9000-0001-0,fiction,2014-03-12,true,1,4
+2,Notre-Dame de Paris,978-2-9000-0002-0,fiction,2015-06-04,true,1,4
+3,Vingt mille lieues sous les mers,978-2-9000-0003-0,fiction,2012-09-19,true,2,4
+4,Le Tour du monde en quatre-vingts jours,978-2-9000-0004-0,fiction,2013-01-23,false,2,4
+5,Le Meurtre de Roger Ackroyd,978-2-9000-0005-0,fiction,2010-05-05,false,3,4
+6,Mort sur le Nil,978-2-9000-0006-0,fiction,2011-10-12,true,3,4
+7,Tintin au Tibet,978-2-9000-0007-0,comic,2006-11-08,true,4,2
+8,Le Lotus bleu,978-2-9000-0008-0,comic,2007-02-14,true,4,2
+9,On a marché sur la Lune,978-2-9000-0009-0,comic,2008-07-02,true,4,2
+10,Fondation,978-2-9000-0010-0,fiction,2009-04-22,false,5,3
+11,Les Robots,978-2-9000-0011-0,fiction,2016-08-30,false,5,3
+12,Les Années,978-2-9000-0012-0,fiction,2008-03-06,true,6,1
+13,Stupeur et tremblements,978-2-9000-0013-0,fiction,1999-08-25,false,7,3
+14,Hygiène de l'assassin,978-2-9000-0014-0,fiction,1992-09-01,true,7,3
+15,Sapiens,978-2-9000-0015-0,history,2015-09-16,true,8,3
+16,Homo Deus,978-2-9000-0016-0,history,2017-04-26,false,8,3
+17,21 leçons pour le XXIe siècle,978-2-9000-0017-0,history,2018-10-17,true,8,3
+18,Une brève histoire du temps,978-2-9000-0018-0,science,1989-02-08,false,9,1
+19,Trous noirs et bébés univers,978-2-9000-0019-0,science,1994-11-23,true,9,1
+20,La Chanson de Roland,978-2-9000-0020-0,fiction,2005-01-19,true,10,4

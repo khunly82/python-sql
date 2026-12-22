@@ -150,6 +150,110 @@ class Student(Base):
     profile: Mapped['Profile'] = relationship(back_populates='student')  # uselist=False implicite
 ```
 
+## Enums
+
+### Enum classique (une seule valeur possible)
+
+```python
+import enum
+
+class Status(enum.Enum):
+    ACTIVE = 'active'
+    INACTIVE = 'inactive'
+
+class Student(Base):
+    # ...
+    status: Mapped[Status] = mapped_column(default=Status.ACTIVE)
+```
+
+- Avec `Mapped[Status]`, SQLAlchemy crée automatiquement une colonne `Enum`. Sous PostgreSQL, c'est un vrai type `ENUM` natif.
+- Par défaut, c'est le **nom** du membre (`'ACTIVE'`) qui est stocké, pas sa valeur (`'active'`). Pour stocker les valeurs :
+
+```python
+from sqlalchemy import Enum
+
+status: Mapped[Status] = mapped_column(
+    Enum(Status, values_callable=lambda e: [m.value for m in e])
+)
+```
+
+- Piège Alembic : ajouter ou retirer un membre de l'enum n'est pas détecté par `--autogenerate`. Il faut écrire à la main un `ALTER TYPE ... ADD VALUE` dans la migration.
+
+### IntFlag (plusieurs valeurs combinables, masque de bits)
+
+Un `IntFlag` permet de combiner plusieurs options dans un seul entier, par exemple les badges d'un dresseur ou des droits (lecture, écriture, exécution). Chaque membre est une puissance de 2 (`auto()` s'en charge : 1, 2, 4, 8...).
+
+```python
+from enum import IntFlag, auto
+
+class Badge(IntFlag):
+    Roche = auto()      # 1
+    Cascade = auto()    # 2
+    Foudre = auto()     # 4
+    Prisme = auto()     # 8
+```
+
+SQLAlchemy ne sait pas stocker un `IntFlag` tout seul (`Enum` ne gère qu'une valeur à la fois). Il faut un type personnalisé avec `TypeDecorator` (voir `models/flag_type.py`) :
+
+```python
+from enum import IntFlag
+from sqlalchemy import Integer
+from sqlalchemy.types import TypeDecorator
+
+class FlagType(TypeDecorator):
+    """Stocke un IntFlag sous forme d'entier (masque de bits)."""
+    impl = Integer          # type SQL réellement utilisé dans la db
+    cache_ok = True         # nécessaire pour le cache de requêtes de SQLAlchemy
+
+    def __init__(self, flag_cls: type[IntFlag], *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.flag_cls = flag_cls
+
+    def process_bind_param(self, value, dialect):       # Python -> db
+        return None if value is None else int(value)
+
+    def process_result_value(self, value, dialect):     # db -> Python
+        return None if value is None else self.flag_cls(value)
+```
+
+Utilisation dans un modèle (voir `models/dresseur.py`) :
+
+```python
+class Dresseur(Base):
+    class Badge(IntFlag):
+        Roche = auto()
+        Cascade = auto()
+        # ...
+
+    __tablename__ = 'dresseur'
+    id: Mapped[int] = mapped_column(primary_key=True)
+    badges: Mapped[Badge] = mapped_column(FlagType(Badge))
+```
+
+Manipuler les flags en Python :
+
+```python
+d = Dresseur(nom='Sacha', badges=Dresseur.Badge.Roche | Dresseur.Badge.Cascade)  # combiner : |
+session.add(d)
+session.commit()                     # stocké en db : 3 (1 + 2)
+
+d.badges |= Dresseur.Badge.Foudre    # ajouter un flag
+d.badges &= ~Dresseur.Badge.Roche    # retirer un flag
+session.commit()
+
+Dresseur.Badge.Cascade in d.badges   # tester la présence d'un flag : True
+```
+
+- Il faut **réaffecter** (`d.badges |= ...`) pour que SQLAlchemy détecte le changement : un `IntFlag` est immuable.
+- `process_bind_param` transforme l'objet Python en entier avant l'envoi à la db, `process_result_value` refait l'inverse à la lecture.
+- Filtrer en SQL sur un flag (ET bit à bit) :
+
+```python
+stmt = select(Dresseur).where(Dresseur.badges.bitwise_and(Dresseur.Badge.Foudre) != 0)
+```
+
+- Ajouter un nouveau flag à la fin de la classe ne casse pas les données existantes. Insérer ou réordonner des membres change leur valeur et corrompt les données déjà en db.
+
 # Migrations
 
 - Créer une migration (relire le fichier généré dans `alembic/versions/` avant de l'appliquer)

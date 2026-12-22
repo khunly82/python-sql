@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 860" width="1400" height="860" font-family="Segoe UI, Arial, sans-serif">
+<style>
+.head{font-size:20px;font-weight:700;fill:#1f3a5f}
+.leg{font-size:12px;fill:#5a6478}
+.title{font-size:15px;font-weight:700;fill:#fff;font-family:Consolas,monospace}
+.kind{font-size:11px;fill:#e8e8f4;font-style:italic}
+.tag{font-size:10px;font-weight:700;fill:#8a93a6}
+.col{font-size:13px;fill:#1c2333;font-family:Consolas,monospace}
+.typ{font-size:12px;font-family:Consolas,monospace}
+.card{font-size:13px;font-weight:700;fill:#333}
+</style>
+<rect width="100%" height="100%" fill="#f7f8fb"/>
+<rect x="40" y="70" width="250" height="144" rx="8" fill="#fff" stroke="#1f3a5f" stroke-width="2"/>
+<path d="M40,104 V78 a8,8 0 0 1 8,-8 H282 a8,8 0 0 1 8,8 V104 Z" fill="#1f3a5f"/>
+<text x="52" y="92" class="title">author</text>
+<text x="52" y="125" class="tag">PK</text>
+<text x="98" y="125" class="col">id</text>
+<text x="278" y="125" class="typ" text-anchor="end" fill="#5a6478">int</text>
+<line x1="41" y1="131" x2="289" y2="131" stroke="#e3e6ec"/>
+<text x="52" y="151" class="tag"></text>
+<text x="98" y="151" class="col">name</text>
+<text x="278" y="151" class="typ" text-anchor="end" fill="#5a6478">str</text>
+<line x1="41" y1="157" x2="289" y2="157" stroke="#e3e6ec"/>
+<text x="52" y="177" class="tag"></text>
+<text x="98" y="177" class="col">birth_year</text>
+<text x="278" y="177" class="typ" text-anchor="end" fill="#5a6478">int | None</text>
+<line x1="41" y1="183" x2="289" y2="183" stroke="#e3e6ec"/>
+<text x="52" y="203" class="tag"></text>
+<text x="98" y="203" class="col">is_alive</text>
+<text x="278" y="203" class="typ" text-anchor="end" fill="#5a6478">bool</text>
+<rect x="410" y="70" width="290" height="248" rx="8" fill="#fff" stroke="#1f3a5f" stroke-width="2"/>
+<path d="M410,104 V78 a8,8 0 0 1 8,-8 H692 a8,8 0 0 1 8,8 V104 Z" fill="#1f3a5f"/>
+<text x="422" y="92" class="title">book</text>
+<text x="422" y="125" class="tag">PK</text>
+<text x="468" y="125" class="col">id</text>
+<text x="688" y="125" class="typ" text-anchor="end" fill="#5a6478">int</text>
+<line x1="411" y1="131" x2="699" y2="131" stroke="#e3e6ec"/>
+<text x="422" y="151" class="tag"></text>
+<text x="468" y="151" class="col">title</text>
+<text x="688" y="151" class="typ" text-anchor="end" fill="#5a6478">str</text>
+<line x1="411" y1="157" x2="699" y2="157" stroke="#e3e6ec"/>
+<text x="422" y="177" class="tag">UQ</text>
+<text x="468" y="177" class="col">isbn</text>
+<text x="688" y="177" class="typ" text-anchor="end" fill="#5a6478">str</text>
+<line x1="411" y1="183" x2="699" y2="183" stroke="#e3e6ec"/>
+<text x="422" y="203" class="tag"></text>
+<text x="468" y="203" class="col">genre</text>
+<text x="688" y="203" class="typ" text-anchor="end" fill="#6b3fa0">Genre</text>
+<line x1="411" y1="209" x2="699" y2="209" stroke="#e3e6ec"/>
+<text x="422" y="229" class="tag"></text>
+<text x="468" y="229" class="col">published_on</text>
+<text x="688" y="229" class="typ" text-anchor="end" fill="#5a6478">date</text>
+<line x1="411" y1="235" x2="699" y2="235" stroke="#e3e6ec"/>
+<text x="422" y="255" class="tag"></text>
+<text x="468" y="255" class="col">is_available</text>
+<text x="688" y="255" class="typ" text-anchor="end" fill="#5a6478">bool</text>
+<line x1="411" y1="261" x2="699" y2="261" stroke="#e3e6ec"/>
+<text x="422" y="281" class="tag">FK</text>
+<text x="468" y="281" class="col">author_id</text>
+<text x="688" y="281" class="typ" text-anchor="end" fill="#5a6478">int → author.id</text>
+<line x1="411" y1="287" x2="699" y2="287" stroke="#e3e6ec"/>
+<text x="422" y="307" class="tag">FK</text>
+<text x="468" y="307" class="col">publisher_id</text>
+<text x="688" y="307" class="typ" text-anchor="end" fill="#5a6478">int → publisher.id</text>
+<rect x="410" y="410" width="290" height="222" rx="8" fill="#fff" stroke="#1f3a5f" stroke-width="2"/>
+<path d="M410,444 V418 a8,8 0 0 1 8,-8 H692 a8,8 0 0 1 8,8 V444 Z" fill="#1f3a5f"/>
+<text x="422" y="432" class="title">member</text>
+<text x="422" y="465" class="tag">PK</text>
+<text x="468" y="465" class="col">id</text>
+<text x="688" y="465" class="typ" text-anchor="end" fill="#5a6478">int</text>
+<line x1="411" y1="471" x2="699" y2="471" stroke="#e3e6ec"/>
+<text x="422" y="491" class="tag"></text>
+<text x="468" y="491" class="col">name</text>
+<text x="688" y="491" class="typ" text-anchor="end" fill="#5a6478">str</text>
+<line x1="411" y1="497" x2="699" y2="497" stroke="#e3e6ec"/>
+<text x="422" y="517" class="tag">UQ</text>
+<text x="468" y="517" class="col">email</text>
+<text x="688" y="517" class="typ" text-anchor="end" fill="#5a6478">str</text>
+<line x1="411" y1="523" x2="699" y2="523" stroke="#e3e6ec"/>
+<text x="422" y="543" class="tag"></text>
+<text x="468" y="543" class="col">status</text>
+<text x="688" y="543" class="typ" text-anchor="end" fill="#6b3fa0">MemberStatus</text>
+<line x1="411" y1="549" x2="699" y2="549" stroke="#e3e6ec"/>
+<text x="422" y="569" class="tag"></text>
+<text x="468" y="569" class="col">permissions</text>
+<text x="688" y="569" class="typ" text-anchor="end" fill="#c25a12">Permission</text>
+<line x1="411" y1="575" x2="699" y2="575" stroke="#e3e6ec"/>
+<text x="422" y="595" class="tag"></text>
+<text x="468" y="595" class="col">joined_on</text>
+<text x="688" y="595" class="typ" text-anchor="end" fill="#5a6478">date</text>
+<line x1="411" y1="601" x2="699" y2="601" stroke="#e3e6ec"/>
+<text x="422" y="621" class="tag"></text>
+<text x="468" y="621" class="col">newsletter</text>
+<text x="688" y="621" class="typ" text-anchor="end" fill="#5a6478">bool</text>
+<rect x="40" y="410" width="250" height="170" rx="8" fill="#fff" stroke="#1f3a5f" stroke-width="2"/>
+<path d="M40,444 V418 a8,8 0 0 1 8,-8 H282 a8,8 0 0 1 8,8 V444 Z" fill="#1f3a5f"/>
+<text x="52" y="432" class="title">member_card</text>
+<text x="52" y="465" class="tag">PK</text>
+<text x="98" y="465" class="col">id</text>
+<text x="278" y="465" class="typ" text-anchor="end" fill="#5a6478">int</text>
+<line x1="41" y1="471" x2="289" y2="471" stroke="#e3e6ec"/>
+<text x="52" y="491" class="tag">UQ</text>
+<text x="98" y="491" class="col">number</text>
+<text x="278" y="491" class="typ" text-anchor="end" fill="#5a6478">str</text>
+<line x1="41" y1="497" x2="289" y2="497" stroke="#e3e6ec"/>
+<text x="52" y="517" class="tag"></text>
+<text x="98" y="517" class="col">issued_on</text>
+<text x="278" y="517" class="typ" text-anchor="end" fill="#5a6478">date</text>
+<line x1="41" y1="523" x2="289" y2="523" stroke="#e3e6ec"/>
+<text x="52" y="543" class="tag"></text>
+<text x="98" y="543" class="col">is_active</text>
+<text x="278" y="543" class="typ" text-anchor="end" fill="#5a6478">bool</text>
+<line x1="41" y1="549" x2="289" y2="549" stroke="#e3e6ec"/>
+<text x="52" y="569" class="tag">FK UQ</text>
+<text x="98" y="569" class="col">member_id</text>
+<text x="278" y="569" class="typ" text-anchor="end" fill="#5a6478">int → member.id</text>
+<rect x="780" y="250" width="280" height="92" rx="8" fill="#fff" stroke="#2f7d5b" stroke-width="2"/>
+<path d="M780,284 V258 a8,8 0 0 1 8,-8 H1052 a8,8 0 0 1 8,8 V284 Z" fill="#2f7d5b"/>
+<text x="792" y="272" class="title">favorite</text>
+<text x="1048" y="272" class="kind" text-anchor="end">table d'association</text>
+<text x="792" y="305" class="tag">PK FK</text>
+<text x="838" y="305" class="col">book_id</text>
+<text x="1048" y="305" class="typ" text-anchor="end" fill="#5a6478">int → book.id</text>
+<line x1="781" y1="311" x2="1059" y2="311" stroke="#e3e6ec"/>
+<text x="792" y="331" class="tag">PK FK</text>
+<text x="838" y="331" class="col">member_id</text>
+<text x="1048" y="331" class="typ" text-anchor="end" fill="#5a6478">int → member.id</text>
+<rect x="40" y="240" width="250" height="144" rx="8" fill="#fff" stroke="#1f3a5f" stroke-width="2"/>
+<path d="M40,274 V248 a8,8 0 0 1 8,-8 H282 a8,8 0 0 1 8,8 V274 Z" fill="#1f3a5f"/>
+<text x="52" y="262" class="title">publisher</text>
+<text x="52" y="295" class="tag">PK</text>
+<text x="98" y="295" class="col">id</text>
+<text x="278" y="295" class="typ" text-anchor="end" fill="#5a6478">int</text>
+<line x1="41" y1="301" x2="289" y2="301" stroke="#e3e6ec"/>
+<text x="52" y="321" class="tag">UQ</text>
+<text x="98" y="321" class="col">name</text>
+<text x="278" y="321" class="typ" text-anchor="end" fill="#5a6478">str</text>
+<line x1="41" y1="327" x2="289" y2="327" stroke="#e3e6ec"/>
+<text x="52" y="347" class="tag"></text>
+<text x="98" y="347" class="col">country</text>
+<text x="278" y="347" class="typ" text-anchor="end" fill="#5a6478">str</text>
+<line x1="41" y1="353" x2="289" y2="353" stroke="#e3e6ec"/>
+<text x="52" y="373" class="tag"></text>
+<text x="98" y="373" class="col">founded_on</text>
+<text x="278" y="373" class="typ" text-anchor="end" fill="#5a6478">date</text>
+<rect x="1110" y="250" width="270" height="222" rx="8" fill="#fff" stroke="#1f3a5f" stroke-width="2"/>
+<path d="M1110,284 V258 a8,8 0 0 1 8,-8 H1372 a8,8 0 0 1 8,8 V284 Z" fill="#1f3a5f"/>
+<text x="1122" y="272" class="title">loan</text>
+<text x="1122" y="305" class="tag">PK</text>
+<text x="1168" y="305" class="col">id</text>
+<text x="1368" y="305" class="typ" text-anchor="end" fill="#5a6478">int</text>
+<line x1="1111" y1="311" x2="1379" y2="311" stroke="#e3e6ec"/>
+<text x="1122" y="331" class="tag">FK</text>
+<text x="1168" y="331" class="col">book_id</text>
+<text x="1368" y="331" class="typ" text-anchor="end" fill="#5a6478">int → book.id</text>
+<line x1="1111" y1="337" x2="1379" y2="337" stroke="#e3e6ec"/>
+<text x="1122" y="357" class="tag">FK</text>
+<text x="1168" y="357" class="col">member_id</text>
+<text x="1368" y="357" class="typ" text-anchor="end" fill="#5a6478">int → member.id</text>
+<line x1="1111" y1="363" x2="1379" y2="363" stroke="#e3e6ec"/>
+<text x="1122" y="383" class="tag"></text>
+<text x="1168" y="383" class="col">borrowed_on</text>
+<text x="1368" y="383" class="typ" text-anchor="end" fill="#5a6478">date</text>
+<line x1="1111" y1="389" x2="1379" y2="389" stroke="#e3e6ec"/>
+<text x="1122" y="409" class="tag"></text>
+<text x="1168" y="409" class="col">due_on</text>
+<text x="1368" y="409" class="typ" text-anchor="end" fill="#5a6478">date</text>
+<line x1="1111" y1="415" x2="1379" y2="415" stroke="#e3e6ec"/>
+<text x="1122" y="435" class="tag"></text>
+<text x="1168" y="435" class="col">returned_on</text>
+<text x="1368" y="435" class="typ" text-anchor="end" fill="#5a6478">date | None</text>
+<line x1="1111" y1="441" x2="1379" y2="441" stroke="#e3e6ec"/>
+<text x="1122" y="461" class="tag"></text>
+<text x="1168" y="461" class="col">is_renewed</text>
+<text x="1368" y="461" class="typ" text-anchor="end" fill="#5a6478">bool</text>
+<rect x="40" y="690" width="300" height="144" rx="8" fill="#fff" stroke="#6b3fa0" stroke-width="2"/>
+<path d="M40,724 V698 a8,8 0 0 1 8,-8 H332 a8,8 0 0 1 8,8 V724 Z" fill="#6b3fa0"/>
+<text x="52" y="712" class="title">Genre</text>
+<text x="328" y="712" class="kind" text-anchor="end">enum.Enum</text>
+<text x="52" y="745" class="tag"></text>
+<text x="98" y="745" class="col">FICTION</text>
+<text x="328" y="745" class="typ" text-anchor="end" fill="#5a6478">= "fiction"</text>
+<line x1="41" y1="751" x2="339" y2="751" stroke="#e3e6ec"/>
+<text x="52" y="771" class="tag"></text>
+<text x="98" y="771" class="col">SCIENCE</text>
+<text x="328" y="771" class="typ" text-anchor="end" fill="#5a6478">= "science"</text>
+<line x1="41" y1="777" x2="339" y2="777" stroke="#e3e6ec"/>
+<text x="52" y="797" class="tag"></text>
+<text x="98" y="797" class="col">HISTORY</text>
+<text x="328" y="797" class="typ" text-anchor="end" fill="#5a6478">= "history"</text>
+<line x1="41" y1="803" x2="339" y2="803" stroke="#e3e6ec"/>
+<text x="52" y="823" class="tag"></text>
+<text x="98" y="823" class="col">COMIC</text>
+<text x="328" y="823" class="typ" text-anchor="end" fill="#5a6478">= "comic"</text>
+<rect x="380" y="690" width="300" height="118" rx="8" fill="#fff" stroke="#6b3fa0" stroke-width="2"/>
+<path d="M380,724 V698 a8,8 0 0 1 8,-8 H672 a8,8 0 0 1 8,8 V724 Z" fill="#6b3fa0"/>
+<text x="392" y="712" class="title">MemberStatus</text>
+<text x="668" y="712" class="kind" text-anchor="end">enum.Enum</text>
+<text x="392" y="745" class="tag"></text>
+<text x="438" y="745" class="col">ACTIVE</text>
+<text x="668" y="745" class="typ" text-anchor="end" fill="#5a6478">= "active"</text>
+<line x1="381" y1="751" x2="679" y2="751" stroke="#e3e6ec"/>
+<text x="392" y="771" class="tag"></text>
+<text x="438" y="771" class="col">SUSPENDED</text>
+<text x="668" y="771" class="typ" text-anchor="end" fill="#5a6478">= "suspended"</text>
+<line x1="381" y1="777" x2="679" y2="777" stroke="#e3e6ec"/>
+<text x="392" y="797" class="tag"></text>
+<text x="438" y="797" class="col">EXPIRED</text>
+<text x="668" y="797" class="typ" text-anchor="end" fill="#5a6478">= "expired"</text>
+<rect x="720" y="690" width="320" height="144" rx="8" fill="#fff" stroke="#c25a12" stroke-width="2"/>
+<path d="M720,724 V698 a8,8 0 0 1 8,-8 H1032 a8,8 0 0 1 8,8 V724 Z" fill="#c25a12"/>
+<text x="732" y="712" class="title">Permission</text>
+<text x="1028" y="712" class="kind" text-anchor="end">enum.IntFlag</text>
+<text x="732" y="745" class="tag"></text>
+<text x="778" y="745" class="col">BORROW</text>
+<text x="1028" y="745" class="typ" text-anchor="end" fill="#5a6478">= auto()  (1)</text>
+<line x1="721" y1="751" x2="1039" y2="751" stroke="#e3e6ec"/>
+<text x="732" y="771" class="tag"></text>
+<text x="778" y="771" class="col">RESERVE</text>
+<text x="1028" y="771" class="typ" text-anchor="end" fill="#5a6478">= auto()  (2)</text>
+<line x1="721" y1="777" x2="1039" y2="777" stroke="#e3e6ec"/>
+<text x="732" y="797" class="tag"></text>
+<text x="778" y="797" class="col">RENEW</text>
+<text x="1028" y="797" class="typ" text-anchor="end" fill="#5a6478">= auto()  (4)</text>
+<line x1="721" y1="803" x2="1039" y2="803" stroke="#e3e6ec"/>
+<text x="732" y="823" class="tag"></text>
+<text x="778" y="823" class="col">ADMIN</text>
+<text x="1028" y="823" class="typ" text-anchor="end" fill="#5a6478">= auto()  (8)</text>
+<path d="M290,125 H410" fill="none" stroke="#333" stroke-width="1.8"/>
+<text x="300" y="117" class="card" text-anchor="start">1</text>
+<text x="400" y="117" class="card" text-anchor="end">N</text>
+<text x="350" y="144" class="card" text-anchor="middle">écrit</text>
+<path d="M290,465 H410" fill="none" stroke="#333" stroke-width="1.8"/>
+<text x="300" y="457" class="card" text-anchor="start">1</text>
+<text x="400" y="457" class="card" text-anchor="end">1</text>
+<text x="350" y="484" class="card" text-anchor="middle">possède</text>
+<path d="M290,260 H410" fill="none" stroke="#333" stroke-width="1.8"/>
+<text x="300" y="252" class="card" text-anchor="start">1</text>
+<text x="400" y="252" class="card" text-anchor="end">N</text>
+<text x="350" y="279" class="card" text-anchor="middle">édite</text>
+<path d="M700,150 H920 V250" fill="none" stroke="#333" stroke-width="1.8"/>
+<text x="710" y="142" class="card" text-anchor="start">1</text>
+<text x="932" y="240" class="card" text-anchor="start">N</text>
+<path d="M700,465 H920 V334" fill="none" stroke="#333" stroke-width="1.8"/>
+<text x="710" y="457" class="card" text-anchor="start">1</text>
+<text x="932" y="356" class="card" text-anchor="start">N</text>
+<text x="932" y="195" class="card" text-anchor="start">ManyToMany via favorite</text>
+<path d="M700,105 H1245 V250" fill="none" stroke="#333" stroke-width="1.8"/>
+<text x="710" y="97" class="card" text-anchor="start">1</text>
+<text x="1257" y="240" class="card" text-anchor="start">N</text>
+<path d="M700,560 H1245 V472" fill="none" stroke="#333" stroke-width="1.8"/>
+<text x="710" y="552" class="card" text-anchor="start">1</text>
+<text x="1257" y="495" class="card" text-anchor="start">N</text>
+<text x="1000" y="97" class="card" text-anchor="start">loan : emprunts (2 ManyToOne)</text>
+<text x="40" y="38" class="head">Schéma — Médiathèque</text>
+<text x="1360" y="38" class="leg" text-anchor="end">PK clé primaire · FK clé étrangère · UQ unique · <tspan fill="#6b3fa0">violet = Enum</tspan> · <tspan fill="#c25a12">orange = IntFlag</tspan></text>
+</svg>

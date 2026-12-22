@@ -1,0 +1,11 @@
+id,name,birth_year,is_alive
+1,Victor Hugo,1802,false
+2,Jules Verne,1828,false
+3,Agatha Christie,1890,false
+4,Hergé,1907,false
+5,Isaac Asimov,1920,false
+6,Annie Ernaux,1940,true
+7,Amélie Nothomb,1966,true
+8,Yuval Noah Harari,1976,true
+9,Stephen Hawking,1942,false
+10,Anonyme,,false
