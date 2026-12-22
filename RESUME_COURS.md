@@ -35,12 +35,13 @@ class Base(DeclarativeBase):
 import os
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import sessionmaker
 
 load_dotenv()
 engine = create_engine(os.getenv('DB_URL'), echo=True)  # echo=True : affiche le SQL généré
+session_maker = sessionmaker(bind=engine)
 
-with Session(engine) as session:
+with session_maker() as session:
     ...  # requêtes ici
 ```
 
